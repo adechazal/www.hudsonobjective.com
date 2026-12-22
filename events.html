@@ -3,9 +3,30 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Upcoming tours and outdoor adventures with Hudson Objective.">
+    <meta name="description" content="Upcoming Appalachian Mountain Club trips co-led by Alex de Chazal.">
     <title>Events | Hudson Objective</title>
     <link rel="stylesheet" href="main.css">
+    <style>
+        .events-page { max-width: 940px; padding: 0 5%; color: #102d31; }
+        .events-page .site-nav { flex-wrap: wrap; }
+        h1 { font-size: clamp(2.4rem, 7vw, 4.7rem); letter-spacing: -.045em; margin: 1.2em 0 .15em; }
+        .intro { margin: 0 0 2rem; }
+        .schedule { list-style: none; padding: 0; border-top: 3px solid; }
+        .schedule li:not([hidden]) { display: grid; grid-template-columns: 7rem 1fr auto; align-items: center; gap: 1.25rem; padding: 1.65rem 0; border-bottom: 1px solid #9daea9; }
+        .schedule time, .schedule p, .action { font: 500 1rem/1.45 system-ui, sans-serif; }
+        .schedule time { color: #874221; font-size: .84rem; letter-spacing: .08em; font-weight: 700; }
+        time b { display: block; font-size: 2rem; line-height: 1.15; letter-spacing: -.04em; }
+        .schedule h2 { font-size: clamp(1.28rem,3vw,1.65rem); margin: 0; }
+        .schedule p { margin: .3rem 0 0; color: #485d59; }
+        .action { background: #16423e; color: white; padding: .7rem 1rem; text-decoration: none; font-weight: 600; font-size: .9rem; }
+        .action:hover, .action:focus-visible { background: #102d31; text-decoration: underline; }
+        @media (max-width: 680px) {
+            .schedule li:not([hidden]) { grid-template-columns: 4.7rem 1fr; align-items: start; gap: .85rem; }
+            .action { grid-column: 2; justify-self: start; }
+            time b { font-size: 1.65rem; }
+            .schedule time { font-size: .75rem; letter-spacing: .035em; }
+        }
+    </style>
 </head>
 <body class="events-page">
     <header class="site-header">
@@ -20,51 +41,42 @@
 
     <main>
         <h1>Upcoming events</h1>
-        <p>Join us for small adventures in and around the Hudson Valley and beyond.</p>
-
-        <div class="events-grid">
-            <article class="event-card">
-                <p class="event-date"><time datetime="2027-03">Late March 2027</time></p>
-                <h2><a href="skier-haute-route.html">Skier’s Haute Route (Urner Haute Route)</a></h2>
-                <p>A seven-day backcountry ski tour along the Urner Haute Route.</p>
-                <a class="event-link" href="skier-haute-route.html">Tour details <span aria-hidden="true">&rarr;</span></a>
-            </article>
-
-            <article class="event-card">
-                <p class="event-date"><time datetime="2026-11-25">November 25, 2026</time></p>
-                <h2><a href="ski-maintenance-workshop.html">Ski maintenance workshop</a></h2>
-                <p>Get your skis ready for the season. Venue to be announced. Registration will be through the Appalachian Mountain Club.</p>
-                <a class="event-link" href="ski-maintenance-workshop.html">Event details <span aria-hidden="true">&rarr;</span></a>
-            </article>
-
-            <article class="event-card">
-                <p class="event-date"><time datetime="2026-12-01">December 1, 2026</time></p>
-                <h2><a href="indoor-climbing-gravity-vault.html">Indoor climbing at The Gravity Vault</a></h2>
-                <p>Join us for an indoor climbing event at The Gravity Vault in Hoboken. Registration will be through the Appalachian Mountain Club.</p>
-                <a class="event-link" href="indoor-climbing-gravity-vault.html">Event details <span aria-hidden="true">&rarr;</span></a>
-            </article>
-
-            <article class="event-card">
-                <p class="event-date"><time datetime="2027-01-10">January 10, 2027</time></p>
-                <h2><a href="mohawk-warm-up-ski-tour.html">Warm-up ski tour at Mohawk Mountain</a></h2>
-                <p>A warm-up ski day at Mohawk Mountain in Cornwall, Connecticut. We’ll meet at 46 Great Hollow Road and carpool.</p>
-                <a class="event-link" href="mohawk-warm-up-ski-tour.html">Tour details and sign-up <span aria-hidden="true">&rarr;</span></a>
-            </article>
-
-            <article class="event-card">
-                <p class="event-date"><time datetime="2027-02-05">February 5-6, 2027</time></p>
-                <h2><a href="Routes/Mount_Greylock_Tour.html">Mt. Greylock - Thunderbolt Trail ski tour</a></h2>
-                <p>A vigorous reconnaissance ski tour, climbing the Thunderbolt Trail to summit conditions permitting. Meet at the Williams Inn in Williamstown at 8:00am on Saturday.</p>
-                <a class="event-link" href="Routes/Mount_Greylock_Tour.html">Tour details <span aria-hidden="true">&rarr;</span></a>
-            </article>
-
-            <article class="event-card">
-                <p class="event-date"><time datetime="2027-03-19">March 19-21, 2027</time></p>
-                <h2><a href="tuckermans-ravine-backcountry-ski.html">Tuckerman’s Ravine: Sherburne Trail backcountry ski</a></h2>
-                <p>A volunteer-led, expert-level ski mountaineering weekend at the classic East Coast backcountry destination. Led by Alex.</p>
-                <a class="event-link" href="tuckermans-ravine-backcountry-ski.html">Tour details <span aria-hidden="true">&rarr;</span></a>
-            </article>
-        </div>
+        <p class="intro">Hosted by the Appalachian Mountain Club (AMC) and co-led by Alex de Chazal.</p>
+        <ol class="schedule" role="list">
+            <li data-end="2027-01-10">
+                <time datetime="2027-01-10">JAN <b>10</b> 2027</time>
+                <div>
+                    <h2><a href="mohawk-warm-up-ski-tour.html">Mohawk Mountain warm-up ski tour</a></h2>
+                    <p>Cornwall, CT</p>
+                </div>
+                <a class="action" href="https://activities.outdoors.org/s/" aria-label="Browse AMC activities for Mohawk Mountain warm-up ski tour">Browse AMC trips <span aria-hidden="true">↗</span></a>
+            </li>
+            <li data-end="2027-02-06">
+                <time datetime="2027-02-05">FEB <b>5–6</b> 2027</time>
+                <div>
+                    <h2><a href="Routes/Mount_Greylock_Tour.html">Thunderbolt Trail ski tour</a></h2>
+                    <p>Mount Greylock · Adams, MA</p>
+                </div>
+                <a class="action" href="https://activities.outdoors.org/s/" aria-label="Browse AMC activities for Thunderbolt Trail ski tour">Browse AMC trips <span aria-hidden="true">↗</span></a>
+            </li>
+        </ol>
+        <p id="empty" hidden>No upcoming events are scheduled. <a href="https://activities.outdoors.org/s/">Browse AMC activities</a>.</p>
     </main>
+    <script>
+        const formatter = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
+        });
+        function refreshSchedule() {
+            const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(p => [p.type, p.value]));
+            const today = [parts.year, parts.month, parts.day].join('-');
+            const list = document.querySelector('.schedule');
+            for (const event of list.children) event.hidden = event.dataset.end < today;
+            list.hidden = !list.querySelector('li:not([hidden])');
+            document.getElementById('empty').hidden = !list.hidden;
+        }
+        refreshSchedule();
+        window.addEventListener('pageshow', refreshSchedule);
+        document.addEventListener('visibilitychange', refreshSchedule);
+    </script>
 </body>
 </html>
