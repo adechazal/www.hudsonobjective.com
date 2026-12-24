@@ -6,30 +6,14 @@
     <meta name="description" content="Upcoming Appalachian Mountain Club trips co-led by Alex de Chazal.">
     <title>Events | Hudson Objective</title>
     <link rel="stylesheet" href="main.css">
-    <style>
-        .events-page { max-width: 940px; padding: 0 5%; color: #102d31; }
-        .events-page .site-nav { flex-wrap: wrap; }
-        h1 { font-size: clamp(2.4rem, 7vw, 4.7rem); letter-spacing: -.045em; margin: 1.2em 0 .15em; }
-        .intro { margin: 0 0 2rem; }
-        .schedule { list-style: none; padding: 0; border-top: 3px solid; }
-        .schedule li:not([hidden]) { display: grid; grid-template-columns: 7rem 1fr auto; align-items: center; gap: 1.25rem; padding: 1.65rem 0; border-bottom: 1px solid #9daea9; }
-        .schedule time, .schedule p, .action { font: 500 1rem/1.45 system-ui, sans-serif; }
-        .schedule time { color: #874221; font-size: .84rem; letter-spacing: .08em; font-weight: 700; }
-        time b { display: block; font-size: 2rem; line-height: 1.15; letter-spacing: -.04em; }
-        .schedule h2 { font-size: clamp(1.28rem,3vw,1.65rem); margin: 0; }
-        .schedule p { margin: .3rem 0 0; color: #485d59; }
-        .action { background: #16423e; color: white; padding: .7rem 1rem; text-decoration: none; font-weight: 600; font-size: .9rem; }
-        .action:hover, .action:focus-visible { background: #102d31; text-decoration: underline; }
-        @media (max-width: 680px) {
-            .schedule li:not([hidden]) { grid-template-columns: 4.7rem 1fr; align-items: start; gap: .85rem; }
-            .action { grid-column: 2; justify-self: start; }
-            time b { font-size: 1.65rem; }
-            .schedule time { font-size: .75rem; letter-spacing: .035em; }
-        }
-    </style>
+    <link rel="stylesheet" href="events.css">
 </head>
 <body class="events-page">
-    <header class="site-header">
+    <header class="mast wrap">
+        <a class="brand" href="index.html">
+            <svg width="44" height="32" viewBox="0 0 44 32" aria-hidden="true"><path fill="currentColor" d="M0 29 16 3l7 12 6-9 15 23H0Z"/><path fill="#fafaf6" d="m10 18 6-10 5 9-5-3zM17 29l12-19 6 10-6-4-8 13Z"/><circle cx="36" cy="5" r="4" fill="#f59b32"/></svg>
+            Hudson Objective
+        </a>
         <nav class="site-nav" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="blog.html">Blog</a>
@@ -40,11 +24,24 @@
     </header>
 
     <main>
-        <h1>Upcoming events</h1>
+        <div class="hero" role="group" aria-label="Winter photographs">
+            <img src="images/events-ridge.webp" alt="Skiers climbing a ridge in a swirl of sunlit snow." fetchpriority="high">
+            <img src="images/events-traverse.webp" alt="Five ski tourers casting long shadows across a snowfield." hidden loading="lazy">
+            <img src="images/mount-royal-trail.webp" alt="A runner rounds a snowy bend on Mount Royal in Montréal." hidden loading="lazy">
+            <div class="scene wrap">
+                <div><span class="label">Upcoming</span><h1>Events</h1></div>
+                <div class="controls" hidden>
+                    <output aria-live="polite">01 / 03</output>
+                    <button type="button" aria-label="Previous photo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+                    <button type="button" aria-label="Next photo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+                </div>
+            </div>
+        </div>
+        <div class="wrap">
         <p class="intro">Hosted by the Appalachian Mountain Club (AMC) and co-led by Alex de Chazal.</p>
         <ol class="schedule" role="list">
             <li data-end="2027-01-03">
-                <time datetime="2027-01-03">JAN <b>3</b> 2027</time>
+                <time datetime="2027-01-03"><span>JAN</span> <b>03</b> <span>2027</span></time>
                 <div>
                     <h2><a href="mohawk-warm-up-ski-tour.html">Mohawk Mountain warm-up ski tour</a></h2>
                     <p>Cornwall, CT</p>
@@ -52,7 +49,7 @@
                 <a class="action" href="https://activities.outdoors.org/s/oc-activity/a5UVX000001IwzR2AS/act00023849" aria-label="Sign up with AMC for Mohawk Mountain warm-up ski tour">Sign up with AMC <span aria-hidden="true">↗</span></a>
             </li>
             <li data-end="2027-01-12">
-                <time datetime="2027-01-12">JAN <b>12</b> 2027</time>
+                <time datetime="2027-01-12"><span>JAN</span> <b>12</b> <span>2027</span></time>
                 <div>
                     <h2><a href="indoor-climbing-gravity-vault.html">Indoor climbing at The Gravity Vault</a></h2>
                     <p>Hoboken, NJ</p>
@@ -60,7 +57,7 @@
                 <a class="action" href="https://activities.outdoors.org/s/oc-activity/a5UVX000001ND412AG/act00025043" aria-label="Sign up with AMC for indoor climbing at The Gravity Vault">Sign up with AMC <span aria-hidden="true">↗</span></a>
             </li>
             <li data-end="2027-02-06">
-                <time datetime="2027-02-05">FEB <b>5–6</b> 2027</time>
+                <time datetime="2027-02-05"><span>FEB</span> <b>5–6</b> <span>2027</span></time>
                 <div>
                     <h2><a href="Routes/Mount_Greylock_Tour.html">Thunderbolt Trail ski tour</a></h2>
                     <p>Mount Greylock · Adams, MA</p>
@@ -69,6 +66,7 @@
             </li>
         </ol>
         <p id="empty" hidden>No upcoming events are scheduled. <a href="https://activities.outdoors.org/s/">Browse AMC activities</a>.</p>
+        </div>
     </main>
     <script>
         const formatter = new Intl.DateTimeFormat('en-US', {
@@ -85,6 +83,20 @@
         refreshSchedule();
         window.addEventListener('pageshow', refreshSchedule);
         document.addEventListener('visibilitychange', refreshSchedule);
+
+        const photos = document.querySelectorAll('.hero img');
+        const controls = document.querySelector('.controls');
+        let current = 0;
+        const number = value => String(value).padStart(2, '0');
+        function showPhoto(step) {
+            current = (current + step + photos.length) % photos.length;
+            photos.forEach((photo, index) => photo.hidden = index !== current);
+            controls.querySelector('output').value = number(current + 1) + ' / ' + number(photos.length);
+        }
+        const [previous, next] = controls.querySelectorAll('button');
+        previous.addEventListener('click', () => showPhoto(-1));
+        next.addEventListener('click', () => showPhoto(1));
+        controls.hidden = photos.length < 2;
     </script>
 </body>
 </html>
