@@ -3,100 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Upcoming Appalachian Mountain Club trips co-led by Alex de Chazal.">
-    <title>Events | Hudson Objective</title>
-    <link rel="stylesheet" href="main.css">
-    <link rel="stylesheet" href="events.css">
+    <title>Tours | Hudson Objective</title>
+    <link rel="canonical" href="https://www.hudsonobjective.com/tours.html">
+    <meta http-equiv="refresh" content="0; url=tours.html">
+    <script>location.replace('tours.html' + location.search + location.hash)</script>
 </head>
-<body class="events-page">
-    <header class="mast wrap">
-        <a class="brand" href="index.html">
-            <svg width="44" height="32" viewBox="0 0 44 32" aria-hidden="true"><path fill="currentColor" d="M0 29 16 3l7 12 6-9 15 23H0Z"/><path fill="#fafaf6" d="m10 18 6-10 5 9-5-3zM17 29l12-19 6 10-6-4-8 13Z"/><circle cx="36" cy="5" r="4" fill="#f59b32"/></svg>
-            Hudson Objective
-        </a>
-        <nav class="site-nav" aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="blog.html">Blog</a>
-            <a href="events.html" aria-current="page">Events</a>
-            <a href="routes.html">Routes</a>
-            <a href="resources.html">Resources</a>
-        </nav>
-    </header>
-
-    <main>
-        <div class="hero" role="group" aria-label="Winter photographs">
-            <img src="images/events-ridge.webp" alt="Skiers climbing a ridge in a swirl of sunlit snow." fetchpriority="high">
-            <img src="images/events-traverse.webp" alt="Five ski tourers casting long shadows across a snowfield." hidden loading="lazy">
-            <img src="images/mount-royal-trail.webp" alt="A runner rounds a snowy bend on Mount Royal in Montréal." hidden loading="lazy">
-            <div class="scene wrap">
-                <div><span class="label">Upcoming</span><h1>Events</h1></div>
-                <div class="controls" hidden>
-                    <output aria-live="polite">01 / 03</output>
-                    <button type="button" aria-label="Previous photo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M21 12H3m8-8-8 8 8 8"/></svg></button>
-                    <button type="button" aria-label="Next photo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
-                </div>
-            </div>
-        </div>
-        <div class="wrap">
-        <p class="intro">Hosted by the Appalachian Mountain Club (AMC) and co-led by Alex de Chazal.</p>
-        <ol class="schedule" role="list">
-            <li data-end="2027-01-03">
-                <time datetime="2027-01-03"><span>JAN</span> <b>03</b> <span>2027</span></time>
-                <div>
-                    <h2><a href="mohawk-warm-up-ski-tour.html">Mohawk Mountain warm-up ski tour</a></h2>
-                    <p>Cornwall, CT</p>
-                </div>
-                <a class="action" href="https://activities.outdoors.org/s/oc-activity/a5UVX000001IwzR2AS/act00023849" aria-label="Sign up with AMC for Mohawk Mountain warm-up ski tour">Sign up with AMC <span aria-hidden="true">↗</span></a>
-            </li>
-            <li data-end="2027-01-12">
-                <time datetime="2027-01-12"><span>JAN</span> <b>12</b> <span>2027</span></time>
-                <div>
-                    <h2><a href="indoor-climbing-gravity-vault.html">Indoor climbing at The Gravity Vault</a></h2>
-                    <p>Hoboken, NJ</p>
-                </div>
-                <a class="action" href="https://activities.outdoors.org/s/oc-activity/a5UVX000001ND412AG/act00025043" aria-label="Sign up with AMC for indoor climbing at The Gravity Vault">Sign up with AMC <span aria-hidden="true">↗</span></a>
-            </li>
-            <li data-end="2027-02-06">
-                <time datetime="2027-02-05"><span>FEB</span> <b>5–6</b> <span>2027</span></time>
-                <div>
-                    <h2><a href="Routes/Mount_Greylock_Tour.html">Thunderbolt Trail ski tour</a></h2>
-                    <p>Mount Greylock · Adams, MA</p>
-                </div>
-                <a class="action" href="https://activities.outdoors.org/s/oc-activity/a5UVX000001NLWD2A4/act00025254" aria-label="Sign up with AMC for Thunderbolt Trail ski tour">Sign up with AMC <span aria-hidden="true">↗</span></a>
-            </li>
-        </ol>
-        <p id="empty" hidden>No upcoming events are scheduled. <a href="https://activities.outdoors.org/s/">Browse AMC activities</a>.</p>
-        </div>
-    </main>
-    <script>
-        const formatter = new Intl.DateTimeFormat('en-US', {
-            timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
-        });
-        function refreshSchedule() {
-            const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(p => [p.type, p.value]));
-            const today = [parts.year, parts.month, parts.day].join('-');
-            const list = document.querySelector('.schedule');
-            for (const event of list.children) event.hidden = event.dataset.end < today;
-            list.hidden = !list.querySelector('li:not([hidden])');
-            document.getElementById('empty').hidden = !list.hidden;
-        }
-        refreshSchedule();
-        window.addEventListener('pageshow', refreshSchedule);
-        document.addEventListener('visibilitychange', refreshSchedule);
-
-        const photos = document.querySelectorAll('.hero img');
-        const controls = document.querySelector('.controls');
-        let current = 0;
-        const number = value => String(value).padStart(2, '0');
-        function showPhoto(step) {
-            current = (current + step + photos.length) % photos.length;
-            photos.forEach((photo, index) => photo.hidden = index !== current);
-            controls.querySelector('output').value = number(current + 1) + ' / ' + number(photos.length);
-        }
-        const [previous, next] = controls.querySelectorAll('button');
-        previous.addEventListener('click', () => showPhoto(-1));
-        next.addEventListener('click', () => showPhoto(1));
-        controls.hidden = photos.length < 2;
-    </script>
-</body>
+<body><p><a href="tours.html">View upcoming tours</a></p></body>
 </html>
